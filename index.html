@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mic DJ — 3D DJ Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- three.js from CDN -->
+  <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.155.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Mic DJ — 3D Visualizer</h1>
+      <p class="subtitle">Microphone-synced 3D visualization — press Start to allow mic</p>
+    </header>
+
+    <main>
+      <div class="left">
+        <div class="controls">
+          <button id="btn-toggle" class="btn">Start</button>
+          <button id="btn-drop" class="btn secondary">MIC DROP</button>
+          <label>BPM <input id="bpm" type="range" min="60" max="180" value="120" /></label>
+          <label>Threshold <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.2" /></label>
+          <label>Sensitivity <input id="sensitivity" type="range" min="0.2" max="4" step="0.05" value="1" /></label>
+          <label>Particles <input id="count" type="range" min="500" max="5000" step="100" value="1500" /></label>
+        </div>
+
+        <div class="info">
+          <p>Controls: start mic, tune threshold/sensitivity and use the MIC DROP button for a strong effect. Use mouse to orbit scene.</p>
+        </div>
+      </div>
+
+      <div class="viz-wrap">
+        <div id="three-container"></div>
+        <div id="mic-icon" class="mic">🎧</div>
+      </div>
+    </main>
+
+    <footer>
+      <small>Hosted locally or via GitHub Pages. This demo uses your microphone only — no data is sent anywhere.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
